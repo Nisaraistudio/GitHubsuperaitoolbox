@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nisar AI Studio · All-in-One</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f4f6fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    /* main card – all in one platform */
+    .studio-card {
+      max-width: 1440px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 40px;
+      box-shadow: 0 30px 60px -20px rgba(0, 20, 50, 0.25), 0 12px 30px -10px rgba(0, 0, 0, 0.05);
+      padding: 28px 30px 36px;
+      transition: 0.25s ease;
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* ===== HEADER / TOP BAR ===== */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      gap: 18px 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand i {
+      font-size: 32px;
+      color: #4f6ef7;
+      background: linear-gradient(145deg, #eef2ff, #ffffff);
+      padding: 10px;
+      border-radius: 18px;
+      box-shadow: 0 6px 14px rgba(79, 110, 247, 0.18);
+    }
+
+    .brand h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      background: linear-gradient(135deg, #142b5e, #2d4ec4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand span {
+      font-weight: 400;
+      font-size: 14px;
+      background: #eef2ff;
+      padding: 4px 14px;
+      border-radius: 30px;
+      color: #2d4ec4;
+      margin-left: 6px;
+      -webkit-text-fill-color: #2d4ec4;
+      background: #eef2ff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f0f3fe;
+      padding: 8px 18px 8px 14px;
+      border-radius: 60px;
+      color: #1f3a8a;
+      font-weight: 500;
+      font-size: 14px;
+      border: 1px solid rgba(79, 110, 247, 0.15);
+    }
+
+    .live-badge i {
+      color: #e53e3e;
+      font-size: 14px;
+      animation: pulse-dot 1.5s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0% { opacity: 0.4; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+      100% { opacity: 0.4; transform: scale(0.9); }
+    }
+
+    .live-badge .fa-camera {
+      color: #4f6ef7;
+      margin-right: 2px;
+    }
+
+    .btn-ai {
+      background: linear-gradient(145deg, #4f6ef7, #3b55d9);
+      border: none;
+      padding: 10px 22px;
+      border-radius: 60px;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 18px rgba(79, 110, 247, 0.3);
+      cursor: default;
+      transition: 0.2s;
+    }
+
+    .btn-ai i {
+      font-size: 16px;
+    }
+
+    /* ===== SEARCH BAR + LOCATION ===== */
+    .search-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+      background: #f8faff;
+      padding: 6px 6px 6px 20px;
+      border-radius: 80px;
+      border: 1px solid rgba(79, 110, 247, 0.12);
+      backdrop-filter: blur(4px);
+      transition: 0.2s;
+    }
+
+    .search-section:focus-within {
+      border-color: #4f6ef7;
+      box-shadow: 0 0 0 4px rgba(79, 110, 247, 0.12);
+    }
+
+    .search-icon {
+      color: #7b8fc7;
+      font-size: 18px;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 14px 0;
+      font-size: 16px;
+      min-width: 160px;
+      color: #142b5e;
+      font-weight: 450;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: #99aed6;
+      font-weight: 400;
+    }
+
+    .location-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      padding: 6px 18px 6px 14px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #1f3a8a;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      border: 1px solid #e9edf9;
+      white-space: nowrap;
+    }
+
+    .location-tag i {
+      color: #4f6ef7;
+    }
+
+    .search-btn {
+      background: #4f6ef7;
+      border: none;
+      color: white;
+      padding: 10px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: default;
+      transition: 0.15s;
+      box-shadow: 0 6px 14px rgba(79, 110, 247, 0.25);
+    }
+
+    .search-btn i {
+      font-size: 14px;
+    }
+
+    /* ===== DASHBOARD GRID: attrective beaty ===== */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr;
+      gap: 24px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    /* left panel */
+    .main-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* AI prompt & copy paste card (Google AI studio style) */
+    .prompt-card {
+      background: #fafbff;
+      border-radius: 28px;
+      padding: 22px 24px 24px;
+      border: 1px solid #eef2fa;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.02);
+    }
+
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .prompt-header h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #142b5e;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .prompt-header h3 i {
+      color: #4f6ef7;
+      background: #e6ebff;
+      padding: 6px;
+      border-radius: 12px;
+    }
+
+    .copy-badge {
+      background: #eef2ff;
+      padding: 5px 16px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #2d4ec4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: default;
+    }
+
+    .prompt-box {
+      background: white;
+      padding: 18px 20px;
+      border-radius: 20px;
+      border: 1px solid #e6edf8;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      transition: 0.15s;
+    }
+
+    .prompt-box i {
+      color: #4f6ef7;
+      font-size: 20px;
+    }
+
+    .prompt-box .prompt-text {
+      flex: 1;
+      font-size: 15px;
+      color: #1c2f5e;
+      font-weight: 450;
+      word-break: break-word;
+    }
+
+    .prompt-box .copy-btn {
+      background: transparent;
+      border: 1px solid #d3def5;
+      padding: 8px 16px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1f3a8a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: default;
+      transition: 0.1s;
+    }
+
+    .prompt-box .copy-btn i {
+      font-size: 14px;
+      color: #1f3a8a;
+    }
+
+    /* live camera + location card */
+    .live-card {
+      background: #fafbff;
+      border-radius: 28px;
+      padding: 18px 22px 22px;
+      border: 1px solid #eef2fa;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .live-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .live-cam {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .live-cam i {
+      font-size: 28px;
+      color: #4f6ef7;
+      background: #eef2ff;
+      padding: 8px 10px;
+      border-radius: 18px;
+    }
+
+    .live-cam span {
+      font-weight: 600;
+      font-size: 16px;
+      color: #142b5e;
+    }
+
+    .live-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #e9f0fa;
+      padding: 4px 16px 4px 12px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1f3a8a;
+    }
+
+    .live-indicator .dot {
+      width: 10px;
+      height: 10px;
+      background: #22c55e;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse-dot 1.5s infinite;
+    }
+
+    .location-live {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      padding: 6px 18px 6px 14px;
+      border-radius: 60px;
+      border: 1px solid #e3ebf7;
+      font-size: 14px;
+      color: #1f3a8a;
+    }
+
+    .location-live i {
+      color: #e53e3e;
+    }
+
+    /* right panel : tools & extras */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .tool-card {
+      background: #fafbff;
+      border-radius: 28px;
+      padding: 22px 22px 24px;
+      border: 1px solid #eef2fa;
+    }
+
+    .tool-card h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #142b5e;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tool-card h4 i {
+      color: #4f6ef7;
+    }
+
+    .tool-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #edf2fa;
+    }
+
+    .tool-item:last-child {
+      border-bottom: none;
+    }
+
+    .tool-item i {
+      width: 36px;
+      height: 36px;
+      background: #eef2ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      color: #2d4ec4;
+      font-size: 18px;
+    }
+
+    .tool-item .info {
+      flex: 1;
+    }
+
+    .tool-item .info p {
+      font-weight: 500;
+      color: #142b5e;
+      font-size: 15px;
+    }
+
+    .tool-item .info small {
+      color: #7e93c0;
+      font-size: 12px;
+      display: block;
+    }
+
+    .badge-ai {
+      background: #d9e2ff;
+      padding: 2px 12px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #2d4ec4;
+    }
+
+    .all-work-footer {
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid #eef2fa;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: #6076a6;
+      font-size: 14px;
+    }
+
+    .all-work-footer i {
+      color: #4f6ef7;
+    }
+
+    .attribution {
+      display: flex;
+      gap: 20px;
+    }
+
+    /* responsive touch */
+    @media (max-width: 600px) {
+      .studio-card { padding: 20px 16px; }
+      .brand h1 { font-size: 22px; }
+      .search-section { padding-left: 16px; border-radius: 40px; }
+      .search-btn { padding: 10px 20px; }
+      .location-tag { padding: 4px 12px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-card">
+
+    <!-- ===== TOP BAR ===== -->
+    <div class="top-bar">
+      <div class="brand">
+        <i class="fas fa-brain"></i>
+        <h1>Nisar AI <span>studio</span></h1>
+      </div>
+      <div class="header-actions">
+        <div class="live-badge">
+          <i class="fas fa-circle"></i>
+          <i class="fas fa-camera"></i> Live
+        </div>
+        <div class="btn-ai">
+          <i class="fas fa-microchip"></i> AI Platform
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SEARCH + LOCATION ===== -->
+    <div class="search-section">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" class="search-input" placeholder="Search tools, prompts, datasets...">
+      <div class="location-tag">
+        <i class="fas fa-map-pin"></i> Live location
+        <i class="fas fa-chevron-down" style="font-size: 10px; opacity: 0.7;"></i>
+      </div>
+      <button class="search-btn" style="pointer-events: none;">
+        <i class="fas fa-arrow-right"></i> Search
+      </button>
+    </div>
+
+    <!-- ===== DASHBOARD (attrective beaty) ===== -->
+    <div class="dashboard-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="main-panel">
+
+        <!-- AI PROMPT + COPY/PASTE (Google AI studio style) -->
+        <div class="prompt-card">
+          <div class="prompt-header">
+            <h3><i class="fas fa-pen-fancy"></i> AI prompt studio</h3>
+            <span class="copy-badge"><i class="far fa-copy"></i> copy & paste</span>
+          </div>
+          <div class="prompt-box">
+            <i class="fas fa-quote-right"></i>
+            <span class="prompt-text">“Generate SEO-optimized meta descriptions for SaaS products.”</span>
+            <span class="copy-btn"><i class="far fa-clipboard"></i> copy</span>
+          </div>
+          <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+            <span style="background: #eef2ff; padding: 4px 14px; border-radius: 30px; font-size: 12px; color: #2d4ec4;"><i class="far fa-star"></i> trending</span>
+            <span style="background: #eef2ff; padding: 4px 14px; border-radius: 30px; font-size: 12px; color: #2d4ec4;"><i class="fas fa-google"></i> Google AI studio</span>
+          </div>
+        </div>
+
+        <!-- LIVE CAM + LOCATION -->
+        <div class="live-card">
+          <div class="live-row">
+            <div class="live-cam">
+              <i class="fas fa-video"></i>
+              <span>Live camera</span>
+              <span class="live-indicator"><span class="dot"></span> streaming</span>
+            </div>
+            <div class="location-live">
+              <i class="fas fa-location-dot"></i> 41.4034° N, 2.1740° E
+              <i class="fas fa-wifi" style="margin-left: 6px; color: #22c55e;"></i>
+            </div>
+          </div>
+          <div style="background: #eef2fa; border-radius: 18px; padding: 10px 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+            <i class="fas fa-camera-retro" style="color: #2d4ec4;"></i>
+            <span style="font-size: 14px; color: #142b5e;"><i class="fas fa-circle" style="color: #22c55e; font-size: 10px;"></i> live feed active · 2.3k viewers</span>
+            <span style="margin-left: auto; background: white; padding: 2px 14px; border-radius: 30px; font-size: 12px; border:1px solid #d3def5;"><i class="far fa-eye"></i> 1080p</span>
+          </div>
+        </div>
+
+        <!-- ADDITIONAL : all in one platform (extra) -->
+        <div style="background: #fafbff; border-radius: 28px; padding: 16px 22px; border: 1px solid #eef2fa; display: flex; flex-wrap: wrap; align-items: center; gap: 14px;">
+          <i class="fas fa-layer-group" style="color: #4f6ef7; font-size: 22px;"></i>
+          <span style="font-weight: 500; color: #142b5e;">All-in-one platform · SEO + AI</span>
+          <span style="background: #142b5e; color: white; padding: 4px 14px; border-radius: 30px; font-size: 12px; margin-left: auto;">v2.4.1</span>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN : AI tools & features -->
+      <div class="side-panel">
+        <div class="tool-card">
+          <h4><i class="fas fa-robot"></i> AI tool suite</h4>
+          <div class="tool-item">
+            <i class="fas fa-file-alt"></i>
+            <div class="info"><p>SEO content writer</p><small>generate articles, meta</small></div>
+            <span class="badge-ai">AI</span>
+          </div>
+          <div class="tool-item">
+            <i class="fas fa-chart-line"></i>
+            <div class="info"><p>Rank tracker</p><small>live SERP analysis</small></div>
+            <span class="badge-ai">live</span>
+          </div>
+          <div class="tool-item">
+            <i class="fas fa-palette"></i>
+            <div class="info"><p>Image studio</p><small>DALL·E / Stable</small></div>
+            <span class="badge-ai">beta</span>
+          </div>
+          <div class="tool-item">
+            <i class="fas fa-code"></i>
+            <div class="info"><p>Prompt builder</p><small>Google AI studio style</small></div>
+            <span class="badge-ai">copy</span>
+          </div>
+        </div>
+
+        <!-- quick actions : copy paste + google ai studio -->
+        <div style="background: #fafbff; border-radius: 28px; padding: 18px 22px; border: 1px solid #eef2fa;">
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+            <i class="fas fa-google" style="color: #4f6ef7; font-size: 24px;"></i>
+            <span style="font-weight: 600; color: #142b5e;">Google AI studio</span>
+            <span style="margin-left: auto; background: #eef2ff; padding: 4px 14px; border-radius: 40px; font-size: 12px;"><i class="far fa-copy"></i> paste</span>
+          </div>
+          <div style="margin-top: 12px; background: white; border-radius: 20px; padding: 14px 16px; border: 1px solid #e3ebf7; display: flex; gap: 12px; align-items: center;">
+            <i class="fas fa-paste" style="color:#4f6ef7;"></i>
+            <span style="font-size: 14px; color:#1f3a8a;">Ctrl+V or click to paste prompt</span>
+          </div>
+          <div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span style="background: #eef2ff; padding: 2px 14px; border-radius: 40px; font-size: 11px; color:#2d4ec4;"><i class="fas fa-check"></i> 1-click copy</span>
+            <span style="background: #eef2ff; padding: 2px 14px; border-radius: 40px; font-size: 11px; color:#2d4ec4;"><i class="fas fa-arrow-right"></i> Google format</span>
+          </div>
+        </div>
+
+        <!-- ALL WORK / all pages (one by one) -->
+        <div style="background: #fafbff; border-radius: 28px; padding: 18px 22px; border: 1px solid #eef2fa;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <i class="fas fa-sitemap" style="color: #4f6ef7;"></i>
+            <span style="font-weight: 600; color: #142b5e;">All work · one by one</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+            <span class="badge-ai" style="background:#eef2ff; padding: 6px 14px;">Dashboard</span>
+            <span class="badge-ai" style="background:#eef2ff; padding: 6px 14px;">SEO audit</span>
+            <span class="badge-ai" style="background:#eef2ff; padding: 6px 14px;">Backlinks</span>
+            <span class="badge-ai" style="background:#eef2ff; padding: 6px 14px;">Content</span>
+            <span class="badge-ai" style="background:#eef2ff; padding: 6px 14px;">Analytics</span>
+            <span class="badge-ai" style="background:#eef2ff; padding: 6px 14px;">AI prompts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER (all site / all work) -->
+    <div class="all-work-footer">
+      <div><i class="fas fa-check-circle"></i> Nisar AI Studio · all pages & tools</div>
+      <div class="attribution">
+        <span><i class="fas fa-camera"></i> live</span>
+        <span><i class="fas fa-map-pin"></i> location</span>
+        <span><i class="fas fa-google"></i> AI studio</span>
+      </div>
+    </div>
+
+  </div>
+  <!-- end studio-card -->
+</body>
+</html>
